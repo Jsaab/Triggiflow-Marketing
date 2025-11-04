@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Triggiflow Marketing — Coming Soon</title>
+  <meta name="description" content="Triggiflow Marketing — smart funnels, automation, and growth. Launching soon." />
+  <meta property="og:title" content="Triggiflow Marketing — Coming Soon" />
+  <meta property="og:description" content="Smart funnels, automation, and growth. Launching soon." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #0e1626;
+      --accent: #0ea5e9; /* sky-500 */
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --ring: rgba(14,165,233,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(14,165,233,.12), transparent 60%),
+                  radial-gradient(900px 600px at 80% 80%, rgba(99,102,241,.12), transparent 60%),
+                  var(--bg);
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .card{
+      width:min(720px, 100%);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,.35);
+      backdrop-filter:saturate(120%) blur(10px);
+      padding:32px 28px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;margin-bottom:18px
+    }
+    .logo .mark{
+      width:36px;height:36px;border-radius:10px;
+      background:conic-gradient(from 40deg, var(--accent), #22d3ee, #6366f1, var(--accent));
+      box-shadow:0 0 0 6px rgba(14,165,233,.15), inset 0 0 20px rgba(255,255,255,.18);
+    }
+    h1{
+      margin:0 0 6px 0;font-weight:800;letter-spacing:.2px;
+      font-size:clamp(24px, 3.5vw, 36px);
+    }
+    p{margin:0;color:var(--muted);line-height:1.6}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 12px;border-radius:999px;
+      background:rgba(14,165,233,.12);
+      color:#c7ebff;
+      border:1px solid rgba(14,165,233,.25);
+      font-weight:600;font-size:13px;letter-spacing:.2px
+    }
+    .grid{display:grid;gap:16px;margin-top:18px}
+    .cta{
+      display:flex;gap:10px;margin-top:16px;flex-wrap:wrap
+    }
+    input[type="email"]{
+      flex:1 1 260px;
+      padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+      background:#0e1626;color:var(--text);
+      outline:none;
+      box-shadow:0 0 0 0 rgba(0,0,0,0);
+    }
+    input[type="email"]:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+    button{
+      padding:12px 16px;border-radius:12px;border:1px solid rgba(14,165,233,.45);
+      background:linear-gradient(180deg, var(--accent), #0284c7);
+      color:white;font-weight:700;letter-spacing:.2px;cursor:pointer
+    }
+    .meta{
+      display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)
+    }
+    .footer{
+      margin-top:18px;font-size:12px;color:var(--muted)
+    }
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Triggiflow Marketing Coming Soon">
+    <div class="logo" aria-hidden="true">
+      <div class="mark"></div>
+      <div>
+        <div class="badge" title="Launching Soon">
+          <span aria-hidden="true">🚀</span> Launching soon
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <header>
+        <h1>Triggiflow Marketing</h1>
+        <p>Smart funnels. Automation-first growth. We’re polishing the last bits — see you soon.</p>
+      </header>
+
+      <form class="cta" action="#" method="post" onsubmit="event.preventDefault(); subscribe();">
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Your email to get notified" required />
+        <button type="submit">Notify me</button>
+      </form>
+
+      <div class="meta">
+        <span>Site: <strong>marketing.triggiflow.com</strong></span>
+        <span>Status: <strong>Coming Soon</strong></span>
+      </div>
+
+      <p class="footer">© <span id="year"></span> Triggiflow. All rights reserved.</p>
+    </div>
+  </main>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    function subscribe(){
+      const input = document.getElementById('email');
+      if(!input.checkValidity()){ input.reportValidity(); return; }
+      const email = input.value.trim();
+      alert('Thanks! We\'ll let you know at ' + email + ' as soon as we launch.');
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
